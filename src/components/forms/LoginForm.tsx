@@ -2,23 +2,37 @@
 
 import Link from "next/link";
 import { useState } from "react";
-
-import { useAuth } from "@/hooks/useAuth";
-
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import Router from "next/router";
 
 export function LoginForm() {
-  const { login, googleSignIn } = useAuth();
-
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
+  async function handleSubmit(data: React.FormEvent) {
+    data.preventDefault();
+    try {
+      const res = await fetch("/api/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email,
+          password,
+        }),
+      });
 
-    await login(email, password);
+      const result = await res.json();
+
+      if (res.ok) {
+        Router.push("/");
+      }
+    } catch (error) {
+      console.error(error);
+    }
   }
 
   return (
@@ -67,15 +81,6 @@ export function LoginForm() {
 
           <Button type="submit" className="w-full">
             Login
-          </Button>
-
-          <Button
-            type="button"
-            variant="outline"
-            className="w-full"
-            onClick={googleSignIn}
-          >
-            Continue with Google
           </Button>
         </div>
 

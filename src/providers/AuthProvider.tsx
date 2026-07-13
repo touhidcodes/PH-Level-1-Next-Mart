@@ -1,64 +1,52 @@
 "use client";
 
-import {
-  createContext,
-  useEffect,
-  useState,
-} from "react";
+import { TAuthContext } from "@/types/auth";
+import { TUser } from "@/types/user";
+import { createContext, ReactNode, useEffect, useState } from "react";
 
-import {
-  onAuthStateChanged,
-  User,
-} from "firebase/auth";
+export const AuthContext = createContext<TAuthContext | undefined>(undefined);
 
-import { auth } from "@/firebase/firebase.config";
-
-import {
-  googleLogin,
-  loginUser,
-  logoutUser,
-  registerUser,
-} from "@/firebase/auth";
-import { AuthContextType } from "@/types/auth";
-
-
-export const AuthContext =
-  createContext<AuthContextType | null>(null);
-
-export default function AuthProvider({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  const [user, setUser] =
-    useState<User | null>(null);
-
-  const [loading, setLoading] =
-    useState(true);
+export default function AuthProvider({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState<TUser | null>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(
-      auth,
-      (currentUser) => {
-        setUser(currentUser);
+    (async () => {
+      try {
+        const res = await fetch("/api/me");
+
+        if (!res.ok) {
+          setUser(null);
+          return;
+        }
+
+        const data = await res.json();
+        setUser(data);
+      } catch {
+        setUser(null);
+      } finally {
         setLoading(false);
       }
-    );
-
-    return unsubscribe;
+    })();
   }, []);
 
-  const value: AuthContextType = {
-    user,
-    loading,
-    login: loginUser,
-    register: registerUser,
-    googleSignIn: googleLogin,
-    logout: logoutUser,
-  };
+  async function logout() {
+    await fetch("/api/logout", {
+      method: "POST",
+    });
+
+    setUser(null);
+  }
 
   return (
-    <AuthContext.Provider value={value}>
+    <AuthContext.Provider
+      value={{
+        user,
+        loading,
+        setUser,
+        logout,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );

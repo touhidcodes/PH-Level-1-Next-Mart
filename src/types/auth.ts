@@ -1,10 +1,8 @@
-import { User } from "firebase/auth";
+import { TUser } from "./user";
 
-export interface AuthContextType {
-  user: User | null;
+export interface TAuthContext {
+  user: TUser | null;
   loading: boolean;
-  login(email: string, password: string): Promise<unknown>;
-  register(name: string, email: string, password: string): Promise<unknown>;
-  googleSignIn(): Promise<unknown>;
-  logout(): Promise<void>;
+  setUser: React.Dispatch<React.SetStateAction<TUser | null>>;
+  logout: () => Promise<void>;
 }

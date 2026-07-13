@@ -1,66 +1,47 @@
-# 🛍️ Next Mart
+# 🛍️ NextMart
 
-A modern e-commerce boilerplate built with **Next.js**, **TypeScript**, **Firebase Authentication**, and **shadcn/ui**. This project provides a clean foundation for building scalable e-commerce applications with authentication, protected routes, reusable UI components, and static product data.
+A modern, beginner-friendly e-commerce application built with **Next.js 15**, **TypeScript**, **MongoDB**, and **Next.js API Routes**. This project demonstrates how to build a full-stack application using the App Router, secure authentication, protected routes, and CRUD operations while following a clean and scalable architecture.
 
 ---
 
 ## 🚀 Features
 
-### Authentication
-
-- Firebase Authentication
-- Email & Password Login
-- Email & Password Registration
-- Google Sign-In
-- Protected Routes
-- Authentication Context
-- Logout
-
-### Product Management
-
-- Product Listing
-- Product Details
-- Featured Products Section
-- Static Product Data
-- Responsive Product Cards
-
-### Dashboard
-
-- Protected Dashboard
-- Add Product (Boilerplate)
-- Manage Products (Boilerplate)
-
-### UI
-
-- Responsive Design
-- Light & Dark Mode Ready
-- Built with shadcn/ui
-- Lucide Icons
-- Tailwind CSS
+- ⚡ Next.js 15 App Router
+- 🔷 TypeScript
+- 🎨 Tailwind CSS
+- 🧩 shadcn/ui Components
+- 🗄️ MongoDB (Native Driver)
+- 🔌 Next.js API Routes
+- 🔐 JWT Authentication
+- 🍪 HTTP-only Cookie Authentication
+- 🛡️ Protected Routes using Middleware
+- 📦 Product CRUD API
+- 🛒 Product Listing
+- 📄 Product Details
+- ➕ Create Product (Protected)
+- ✏️ Manage Products (Protected)
+- 📱 Fully Responsive Design
+- 📂 Clean Folder Structure
 
 ---
 
-## 🛠 Tech Stack
+## 🛠️ Tech Stack
 
 ### Frontend
 
-- Next.js 15 (App Router)
-- React 19
+- Next.js 15
+- React
 - TypeScript
-
-### Styling
-
 - Tailwind CSS
 - shadcn/ui
 - Lucide React
 
-### Authentication
+### Backend
 
-- Firebase Authentication
-
-### State Management
-
-- React Context API
+- Next.js API Routes
+- MongoDB Native Driver
+- JWT
+- bcryptjs
 
 ---
 
@@ -70,117 +51,92 @@ A modern e-commerce boilerplate built with **Next.js**, **TypeScript**, **Fireba
 src
 │
 ├── app
-│   ├── (auth)
+│   ├── api
 │   │   ├── login
-│   │   └── signup
+│   │   ├── logout
+│   │   ├── me
+│   │   └── products
+│   │       └── [id]
 │   │
-│   ├── (dashboard)
-│   │   └── dashboard
-│   │       ├── add-product
-│   │       └── manage-products
-│   │
-│   ├── about
 │   ├── products
+│   │   ├── create
+│   │   ├── manage
 │   │   └── [id]
-│   └── api
+│   │
+│   ├── login
+│   ├── signup
+│   └── about
 │
 ├── components
-│   ├── auth
-│   ├── home
-│   ├── shared
-│   └── ui
-│
-├── data
-│   └── products.ts
-│
-├── firebase
-│
-├── hooks
 │
 ├── providers
+│   └── AuthProvider.tsx
+│
+├── hooks
+│   └── useAuth.ts
+│
+├── lib
+│   └── mongoConnect.ts
 │
 ├── types
 │
-└── lib
+└── middleware.ts
 ```
 
 ---
 
 ## 🔐 Authentication
 
-Implemented using Firebase Authentication.
+Authentication is implemented using:
 
-### Supported Methods
+- JWT
+- HTTP-only Cookies
+- bcrypt Password Hashing
+- Protected Routes with Next.js Middleware
 
-- Email & Password Login
-- Email & Password Registration
-- Google Authentication
+Authentication flow:
 
-Authentication state is managed globally using **React Context**.
+```text
+User Login
+      │
+      ▼
+API Route (/api/login)
+      │
+      ▼
+Verify Credentials
+      │
+      ▼
+Generate JWT
+      │
+      ▼
+Store HTTP-only Cookie
+      │
+      ▼
+Protected Pages & APIs
+```
+
+---
+
+## 📦 Product APIs
+
+| Method | Endpoint            | Description        |
+| ------ | ------------------- | ------------------ |
+| GET    | `/api/products`     | Get all products   |
+| GET    | `/api/products/:id` | Get single product |
+| POST   | `/api/products`     | Create product     |
+| PUT    | `/api/products/:id` | Update product     |
+| DELETE | `/api/products/:id` | Delete product     |
 
 ---
 
 ## 🔒 Protected Routes
 
-The following pages require authentication:
+The following routes require authentication:
 
-- Product Details
-- Dashboard
-- Add Product
-- Manage Products
+- `/products/create`
+- `/products/manage`
 
-Protected routes are implemented using a reusable `ProtectedRoute` component.
-
----
-
-## 📦 Pages
-
-### Public Pages
-
-- Home
-- About
-- Products
-- Login
-- Sign Up
-
-### Protected Pages
-
-- Product Details
-- Dashboard
-- Add Product
-- Manage Products
-
----
-
-## 🛒 Current Features
-
-- Home Hero Section
-- Featured Products
-- Product Grid
-- Product Details
-- Authentication
-- Responsive Layout
-- About Page
-
----
-
-## 🚧 Planned Features
-
-- Shopping Cart
-- Wishlist
-- Checkout
-- Order History
-- User Profile
-- Product Search
-- Product Categories
-- Product Filtering
-- Product Sorting
-- Reviews & Ratings
-- Admin Dashboard
-- Product CRUD
-- Cloud Storage
-- Payment Gateway
-- Backend API Integration
+Protection is handled using **Next.js Middleware**.
 
 ---
 
@@ -189,37 +145,40 @@ Protected routes are implemented using a reusable `ProtectedRoute` component.
 Create a `.env.local` file.
 
 ```env
-NEXT_PUBLIC_FIREBASE_API_KEY=
-NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=
-NEXT_PUBLIC_FIREBASE_PROJECT_ID=
-NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=
-NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=
-NEXT_PUBLIC_FIREBASE_APP_ID=
+MONGODB_URI=your_mongodb_connection_string
+DATABASE_NAME=nextmart
+JWT_SECRET=your_secret_key
 ```
 
 ---
 
 ## 📥 Installation
 
-Clone the repository
+Clone the repository.
 
 ```bash
 git clone <repository-url>
 ```
 
-Install dependencies
+Navigate to the project.
+
+```bash
+cd nextmart
+```
+
+Install dependencies.
 
 ```bash
 npm install
 ```
 
-Run the development server
+Run the development server.
 
 ```bash
 npm run dev
 ```
 
-Open
+Open:
 
 ```
 http://localhost:3000
@@ -229,39 +188,55 @@ http://localhost:3000
 
 ## 📚 Learning Objectives
 
-This project demonstrates:
+This project helps you learn:
 
 - Next.js App Router
-- TypeScript
-- Firebase Authentication
+- TypeScript Fundamentals
+- MongoDB CRUD Operations
+- RESTful API Development
+- Authentication with JWT
+- HTTP-only Cookie Sessions
+- Next.js Middleware
 - Protected Routes
 - React Context API
-- Component-Based Architecture
-- Static Data Management
-- Responsive UI Design
-- Reusable Components
-- Modern Folder Structure
+- Custom Hooks
+- Server and Client Components
+- Folder Organization
+- Clean Architecture
 
 ---
 
-## 🌿 Branches
+## 📈 Future Improvements
 
-This repository maintains multiple project variants.
+- Product Search
+- Category Filtering
+- Shopping Cart
+- Wishlist
+- Checkout Flow
+- Order Management
+- User Dashboard
+- Admin Dashboard
+- Image Upload
+- Pagination
+- Product Reviews
+- Payment Gateway Integration
+- Email Verification
+- Password Reset
 
-### `main`
+---
 
-Contains the shared boilerplate and common project structure.
+## 🤝 Contributing
 
-### `ecommerce`
+Contributions are welcome.
 
-Contains the complete e-commerce implementation.
-
-### `event-management`
-
-Contains the event management implementation built on the same foundation.
+1. Fork the repository.
+2. Create a feature branch.
+3. Commit your changes.
+4. Push your branch.
+5. Open a Pull Request.
 
 ---
 
 ## 📄 License
 
-This project is intended for educational and learning purposes.
+This project is intended for educational purposes and is open for learning, modification, and experimentation.

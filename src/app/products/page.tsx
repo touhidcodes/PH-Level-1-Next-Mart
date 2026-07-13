@@ -4,10 +4,8 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ShoppingCart, Star } from "lucide-react";
-
 import { Button } from "@/components/ui/button";
 import { TProduct } from "@/types/product";
-import { productsData } from "@/data/productsData";
 
 export const ProductsSection = () => {
   const [products, setProducts] = useState<TProduct[]>([]);
@@ -16,7 +14,9 @@ export const ProductsSection = () => {
   useEffect(() => {
     async function fetchProducts() {
       try {
-        setProducts(productsData);
+        const res = await fetch("/api/products");
+        const data = await res.json();
+        setProducts(data);
       } catch (error) {
         console.error(error);
       } finally {
